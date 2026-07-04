@@ -1,9 +1,24 @@
+import { useState, useEffect } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 export default function Layout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const [theme, setTheme] = useState(() => localStorage.getItem('mhc_theme') || 'dark');
+
+  useEffect(() => {
+    if (theme === 'light') {
+      document.body.classList.add('light-theme');
+    } else {
+      document.body.classList.remove('light-theme');
+    }
+    localStorage.setItem('mhc_theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(prev => prev === 'light' ? 'dark' : 'light');
+  };
 
   const handleLogout = () => {
     logout();
@@ -47,9 +62,14 @@ export default function Layout() {
               <small>{user?.role}</small>
             </div>
           </div>
-          <button className="btn-logout" onClick={handleLogout}>
-            <span className="material-symbols-outlined">logout</span>
-          </button>
+          <div style={{ display: 'flex', gap: '0.25rem' }}>
+            <button className="btn-logout" onClick={toggleTheme} title="Toggle Theme">
+              <span className="material-symbols-outlined">{theme === 'light' ? 'dark_mode' : 'light_mode'}</span>
+            </button>
+            <button className="btn-logout" onClick={handleLogout} title="Logout">
+              <span className="material-symbols-outlined">logout</span>
+            </button>
+          </div>
         </div>
       </aside>
 
@@ -59,9 +79,14 @@ export default function Layout() {
           <span className="material-symbols-outlined">medical_services</span>
           <span className="brand">MHC Admin</span>
         </div>
-        <button className="btn-logout-mobile" onClick={handleLogout}>
-          <span className="material-symbols-outlined">logout</span>
-        </button>
+        <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
+          <button className="btn-logout-mobile" onClick={toggleTheme} title="Toggle Theme" style={{ background: 'none', border: 'none', color: 'var(--text-dim)', cursor: 'pointer', padding: '0.25rem' }}>
+            <span className="material-symbols-outlined">{theme === 'light' ? 'dark_mode' : 'light_mode'}</span>
+          </button>
+          <button className="btn-logout-mobile" onClick={handleLogout} style={{ background: 'none', border: 'none', color: 'var(--text-dim)', cursor: 'pointer', padding: '0.25rem' }}>
+            <span className="material-symbols-outlined">logout</span>
+          </button>
+        </div>
       </header>
 
       <main className="main-content">

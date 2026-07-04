@@ -8,6 +8,7 @@ import CaseDetail from './pages/CaseDetail';
 import Users from './pages/Users';
 import Commissions from './pages/Commissions';
 import AnalyticsDashboard from './pages/AnalyticsDashboard';
+import PublicCaseView from './pages/PublicCaseView';
 
 function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
@@ -27,6 +28,7 @@ function App() {
       <AuthProvider>
         <Routes>
           <Route path="/login" element={<PublicRoute><Login /></PublicRoute>} />
+          <Route path="/share/cases/:id" element={<PublicCaseView />} />
           <Route path="/" element={<ProtectedRoute><Layout /></ProtectedRoute>}>
             <Route index element={<Dashboard />} />
             <Route path="cases" element={<Cases />} />

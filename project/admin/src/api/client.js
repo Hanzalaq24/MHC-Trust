@@ -1,4 +1,4 @@
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000';
+const API_URL = import.meta.env.VITE_API_URL !== undefined ? import.meta.env.VITE_API_URL : 'http://localhost:4000';
 
 async function request(path, options = {}) {
   const token = localStorage.getItem('mhc_token');
@@ -52,6 +52,7 @@ export const api = {
   },
 
   getCase: (id) => request(`/api/cases/${id}`),
+  getPublicCase: (id) => request(`/api/cases/public/${id}`),
 
   updateCase: (id, data) =>
     request(`/api/cases/${id}`, {

@@ -4,7 +4,7 @@ import { api } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import DocumentScanner from '../components/DocumentScanner';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000';
+const API_URL = import.meta.env.VITE_API_URL !== undefined ? import.meta.env.VITE_API_URL : 'http://localhost:4000';
 
 const STATUS_COLORS = {
   pending: '#f59e0b',
@@ -185,13 +185,31 @@ export default function CaseDetail() {
   return (
     <div className="case-detail">
       <div className="page-header">
-        <div>
-          <button className="btn-back" onClick={() => navigate('/cases')}>← Back to Cases</button>
-          <h2>Case #{caseData.id} — {caseData.applicant_name}</h2>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+          <h2 style={{ margin: 0 }}>Case #{caseData.id} — {caseData.applicant_name}</h2>
+          <span className="badge large" style={{ background: STATUS_COLORS[caseData.status] + '22', color: STATUS_COLORS[caseData.status], fontWeight: 'bold' }}>
+            {{
+              pending: 'P',
+              under_review: 'UR',
+              approved: 'A',
+              rejected: 'R',
+              completed: 'C'
+            }[caseData.status] || caseData.status}
+          </span>
         </div>
-        <span className="badge large" style={{ background: STATUS_COLORS[caseData.status] + '22', color: STATUS_COLORS[caseData.status] }}>
-          {caseData.status.replace('_', ' ')}
-        </span>
+        <button
+          className="btn-primary"
+          onClick={() => {
+            const shareUrl = `${window.location.origin}/admin/share/cases/${caseData.id}`;
+            navigator.clipboard.writeText(shareUrl)
+              .then(() => alert('Shareable document link copied to clipboard!'))
+              .catch(() => alert('Failed to copy link. URL: ' + shareUrl));
+          }}
+          style={{ width: 'auto', padding: '0.45rem 1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}
+        >
+          <span className="material-symbols-outlined" style={{ fontSize: '1.15rem' }}>share</span>
+          Share Case
+        </button>
       </div>
 
       <div className="detail-grid">
@@ -357,7 +375,7 @@ export default function CaseDetail() {
                   onChange={e => setQuotePrice(e.target.value)}
                   placeholder="Enter price in INR"
                   required
-                  style={{ width: '100%', padding: '0.5rem', background: '#1e293b', border: '1px solid #475569', color: '#fff', borderRadius: '0.25rem' }}
+                  style={{ width: '100%', padding: '0.5rem', background: 'var(--bg-input)', border: '1px solid var(--border)', color: 'var(--text)', borderRadius: '0.25rem' }}
                 />
               </div>
               <div className="form-group" style={{ marginBottom: '1rem' }}>
@@ -367,7 +385,7 @@ export default function CaseDetail() {
                   onChange={e => setQuoteNotes(e.target.value)}
                   placeholder="Any additional details or medical notes..."
                   rows={3}
-                  style={{ width: '100%', padding: '0.5rem', background: '#1e293b', border: '1px solid #475569', color: '#fff', borderRadius: '0.25rem', resize: 'vertical' }}
+                  style={{ width: '100%', padding: '0.5rem', background: 'var(--bg-input)', border: '1px solid var(--border)', color: 'var(--text)', borderRadius: '0.25rem', resize: 'vertical' }}
                 />
               </div>
               <button type="submit" className="btn-primary" disabled={submittingQuote}>

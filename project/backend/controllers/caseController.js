@@ -203,3 +203,37 @@ export async function deleteCase(req, res) {
     res.status(500).json({ error: 'Internal server error' });
   }
 }
+
+export async function getPublicCase(req, res) {
+  try {
+    const { id } = req.params;
+    const result = await pool.query(
+      `SELECT c.id, c.applicant_name, c.phone, c.address, c.photo_url,
+              c.medical_reason, c.family_adults, c.family_women, c.family_children,
+              c.total_family_members, c.earning_members, c.monthly_income,
+              c.housing_type, c.monthly_rent, c.zakat_eligible, c.prev_mhc_aid,
+              c.status, c.created_at
+       FROM cases c
+       WHERE c.id = $1`,
+      [id]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({ error: 'Case not found' });
+    }
+
+    const docs = await pool.query(
+      'SELECT * FROM documents WHERE case_id = $1 ORDER BY uploaded_at DESC',
+      [id]
+    );
+
+    res.json({
+      case: result.rows[0],
+      documents: docs.rows
+    });
+  } catch (err) {
+    console.error('Get public case error:', err);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+}
+
