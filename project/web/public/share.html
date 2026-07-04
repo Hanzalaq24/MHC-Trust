@@ -9,11 +9,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #4f46e5;
-            --text: #0f172a;
-            --text-dim: #475569;
-            --border: #e2e8f0;
-            --bg: #f1f5f9;
+            --primary: #1e3a8a; /* Deep Navy */
+            --primary-light: #eff6ff;
+            --text: #1e293b;
+            --text-dim: #64748b;
+            --border: #94a3b8;
+            --border-light: #e2e8f0;
+            --bg: #64748b; /* PDF Viewer Gray */
         }
 
         * {
@@ -26,157 +28,186 @@
             font-family: 'Inter', sans-serif;
             background: var(--bg);
             color: var(--text);
-            padding: 2rem 1rem;
+            padding: 3rem 1rem;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* PDF Viewer Container */
+        .pdf-viewer-container {
+            width: 100%;
+            max-width: 850px;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
         }
 
         /* A4 Page Styling */
-        .a4-document {
+        .a4-page {
             background: white;
-            width: 100%;
-            max-width: 800px;
-            min-height: 297mm; /* Standard A4 height */
-            padding: 40px;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-            border-radius: 8px;
+            padding: 50px 60px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            min-height: 297mm;
             position: relative;
+            display: flex;
+            flex-direction: column;
         }
 
-        .header {
+        /* Official Document Header */
+        .doc-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            border-bottom: 2px solid var(--border);
-            padding-bottom: 1.5rem;
-            margin-bottom: 2rem;
+            border-bottom: 3px double var(--primary);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
         }
 
-        .logo-section h1 {
-            font-size: 1.6rem;
+        .org-info h1 {
+            font-size: 1.4rem;
             font-weight: 700;
-            color: var(--text);
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
             margin-bottom: 0.25rem;
         }
 
-        .logo-section p {
-            font-size: 0.875rem;
+        .org-info p {
+            font-size: 0.8rem;
             color: var(--text-dim);
+            font-weight: 500;
         }
 
-        .status-badge {
-            padding: 0.4rem 1rem;
-            border-radius: 50px;
-            font-size: 0.8rem;
-            font-weight: 600;
+        .doc-title-box {
+            text-align: right;
+        }
+
+        .doc-title-box h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text);
             text-transform: uppercase;
         }
 
-        .status-approved { background: #d1fae5; color: #065f46; }
-        .status-rejected { background: #fee2e2; color: #991b1b; }
-        .status-pending { background: #fef3c7; color: #92400e; }
+        .doc-title-box p {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            margin-top: 0.15rem;
+        }
 
-        .section-title {
-            font-size: 1.1rem;
+        /* Status & Case Details Table */
+        .official-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5rem;
+            font-size: 0.85rem;
+        }
+
+        .official-table th, .official-table td {
+            border: 1px solid var(--border);
+            padding: 0.6rem 0.8rem;
+            text-align: left;
+        }
+
+        .official-table th {
+            background: #f1f5f9;
             color: var(--primary);
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 0.5rem;
-            margin-bottom: 1rem;
+            font-weight: 600;
+            width: 30%;
+        }
+
+        .official-table td {
+            color: var(--text);
+        }
+
+        .section-header {
+            background: var(--primary);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            font-size: 0.85rem;
+            font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            margin-top: 0.5rem;
         }
 
-        .info-grid {
+        /* Two Column Grid for Info Blocks */
+        .grid-2col {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 2.5rem;
-            margin-bottom: 2rem;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
         }
 
-        .info-row {
+        /* Block Info List */
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
             display: flex;
             justify-content: space-between;
-            padding: 0.45rem 0;
-            border-bottom: 1px dashed var(--border);
-            font-size: 0.9rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 0.85rem;
         }
 
-        .info-row:last-child {
-            border-bottom: none;
-        }
-
-        .info-row span {
+        .info-list li span {
             color: var(--text-dim);
+            font-weight: 500;
         }
 
-        .info-row strong {
+        .info-list li strong {
+            color: var(--text);
             font-weight: 600;
         }
 
-        .medical-reason-box {
-            background: #f8fafc;
-            border-left: 4px solid var(--primary);
-            padding: 1.5rem;
-            border-radius: 6px;
-            margin-bottom: 2.5rem;
-        }
-
-        .medical-reason-box h3 {
-            font-size: 1rem;
-            margin-bottom: 0.5rem;
-            color: var(--text);
-        }
-
-        .medical-reason-box p {
-            font-size: 0.9rem;
-            color: var(--text-dim);
-            line-height: 1.6;
-        }
-
-        .documents-section h2 {
-            font-size: 1.25rem;
-            margin-bottom: 1.25rem;
-            color: var(--text);
-            border-bottom: 2px solid var(--border);
-            padding-bottom: 0.5rem;
-        }
-
-        .document-card {
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            margin-bottom: 1.5rem;
-            overflow: hidden;
+        /* Text Block */
+        .text-block {
+            border: 1.5px solid var(--border);
+            border-radius: 4px;
+            padding: 1rem;
             background: #fafafa;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
         }
 
-        .document-header {
-            background: #f8fafc;
-            padding: 0.75rem 1rem;
-            border-bottom: 1px solid var(--border);
+        /* Document Attachments Page Break style */
+        .attachment-page {
+            background: white;
+            padding: 40px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            margin-top: 1rem;
+        }
+
+        .attachment-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            border-bottom: 1px dashed var(--border);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
             font-size: 0.875rem;
-        }
-
-        .document-header span {
             font-weight: 600;
-            color: var(--text);
+            color: var(--primary);
         }
 
-        .document-header a {
+        .attachment-header a {
+            font-size: 0.75rem;
             color: var(--primary);
             text-decoration: none;
-            font-weight: 600;
-            font-size: 0.8rem;
-            border: 1px solid #cbd5e1;
-            padding: 0.25rem 0.75rem;
+            border: 1px solid var(--border);
+            padding: 0.25rem 0.5rem;
             border-radius: 4px;
             background: white;
-            transition: all 0.2s;
         }
 
-        .document-header a:hover {
+        .attachment-header a:hover {
             background: var(--primary);
             color: white;
             border-color: var(--primary);
@@ -186,66 +217,70 @@
             padding: 1rem;
             display: flex;
             justify-content: center;
-            background: #f1f5f9;
+            background: #f8fafc;
+            border: 1px solid var(--border-light);
+            border-radius: 4px;
         }
 
         .image-container img {
             max-width: 100%;
-            max-height: 450px;
+            max-height: 550px;
             object-fit: contain;
-            border-radius: 4px;
-            border: 1px solid var(--border);
+            border: 1px solid var(--border-light);
         }
 
         .pdf-container {
-            padding: 2rem;
+            padding: 3rem;
             text-align: center;
             color: var(--text-dim);
             font-size: 0.9rem;
+            border: 1px dashed var(--border);
+            border-radius: 4px;
+            background: #f8fafc;
         }
 
         .loading, .error {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 200px;
-            width: 100%;
-            font-size: 1.1rem;
-            color: var(--text-dim);
+            text-align: center;
+            padding: 3rem;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 500;
         }
 
-        .error { color: #ef4444; }
+        .error { color: #fca5a5; }
 
-        /* Print optimization */
         @media print {
             body {
                 background: white;
                 padding: 0;
             }
-            .a4-document {
+            .a4-page, .attachment-page {
                 box-shadow: none;
                 padding: 0;
-                width: 100%;
+                margin-top: 0;
+                page-break-after: always;
             }
-            .document-header a {
+            .pdf-viewer-container {
+                gap: 0;
+            }
+            .attachment-header a {
                 display: none;
             }
         }
     </style>
 </head>
 <body>
-    <div class="a4-document" id="doc-root">
-        <div class="loading">Loading case details...</div>
+    <div class="pdf-viewer-container" id="pdf-root">
+        <div class="loading">Loading official case file...</div>
     </div>
 
     <script>
         async function loadCase() {
-            const root = document.getElementById('doc-root');
+            const root = document.getElementById('pdf-root');
             const pathParts = window.location.pathname.split('/');
             const id = pathParts[pathParts.length - 1];
 
-            if (!id) {
+            if (!id || isNaN(id)) {
                 root.innerHTML = '<div class="error">Invalid Case ID specified.</div>';
                 return;
             }
@@ -264,71 +299,94 @@
         }
 
         function renderCase(data) {
-            const root = document.getElementById('doc-root');
+            const root = document.getElementById('pdf-root');
             const { case: caseData, documents } = data;
 
-            let statusClass = 'status-pending';
-            if (caseData.status === 'approved') statusClass = 'status-approved';
-            if (caseData.status === 'rejected') statusClass = 'status-rejected';
-
-            const docsHtml = documents.length === 0 
-                ? '<p style="color: var(--text-dim); font-size: 0.9rem;">No documents attached to this case.</p>'
-                : documents.map((doc, idx) => {
-                    const isImage = /\.(jpg|jpeg|png|webp)$/i.test(doc.file_url);
-                    return `
-                        <div class="document-card">
-                            <div class="document-header">
-                                <span>📄 Document #${idx + 1}: ${doc.file_name} (${doc.file_type})</span>
-                                <a href="${doc.file_url}" target="_blank" rel="noopener noreferrer">Open File</a>
-                            </div>
-                            ${isImage 
-                                ? `<div class="image-container"><img src="${doc.file_url}" alt="${doc.file_name}"></div>`
-                                : `<div class="pdf-container">This file is a PDF or other document format. Click "Open File" to view it.</div>`
-                            }
+            // Generate main page
+            let mainPageHtml = `
+                <div class="a4-page">
+                    <div class="doc-header">
+                        <div class="org-info">
+                            <h1>Muslim Health Care</h1>
+                            <p>MHC Case Record Division</p>
                         </div>
-                    `;
-                }).join('');
-
-            root.innerHTML = `
-                <div class="header">
-                    <div class="logo-section">
-                        <h1>Medical Aid Application</h1>
-                        <p>MHC Trust — Case File: #${caseData.id}</p>
+                        <div class="doc-title-box">
+                            <h2>Official Case File</h2>
+                            <p>Reference ID: #${caseData.id}</p>
+                        </div>
                     </div>
-                    <div class="status-badge ${statusClass}">
-                        ${caseData.status.replace('_', ' ')}
-                    </div>
-                </div>
 
-                <div class="info-grid">
-                    <div>
-                        <h3 class="section-title">Personal Details</h3>
-                        <div class="info-row"><span>Applicant Name:</span><strong>${caseData.applicant_name}</strong></div>
-                        <div class="info-row"><span>Aadhaar Number:</span><strong>${caseData.aadhaar || '—'}</strong></div>
-                        <div class="info-row"><span>Phone Number:</span><strong>${caseData.phone || '—'}</strong></div>
-                        <div class="info-row"><span>Address:</span><strong>${caseData.address || '—'}</strong></div>
-                    </div>
-                    <div>
-                        <h3 class="section-title">Financial & Family</h3>
-                        <div class="info-row"><span>Total Family Members:</span><strong>${caseData.total_family_members}</strong></div>
-                        <div class="info-row"><span>Monthly Income:</span><strong>₹${Number(caseData.monthly_income).toLocaleString()}</strong></div>
-                        <div class="info-row"><span>Housing Type:</span><strong>${caseData.housing_type || '—'}</strong></div>
-                        <div class="info-row"><span>Monthly Rent:</span><strong>₹${Number(caseData.monthly_rent).toLocaleString()}</strong></div>
-                    </div>
-                </div>
+                    <table class="official-table">
+                        <tr>
+                            <th>Applicant Name</th>
+                            <td>${caseData.applicant_name}</td>
+                        </tr>
+                        <tr>
+                            <th>Application Date</th>
+                            <td>${new Date(caseData.created_at).toLocaleDateString()}</td>
+                        </tr>
+                        <tr>
+                            <th>Current Status</th>
+                            <td style="font-weight: 700; text-transform: uppercase; color: ${caseData.status === 'approved' ? '#059669' : caseData.status === 'rejected' ? '#dc2626' : '#d97706'}">
+                                ${caseData.status.replace('_', ' ')}
+                            </td>
+                        </tr>
+                    </table>
 
-                <div class="medical-reason-box">
-                    <h3>Medical Necessity & Necessity Info</h3>
-                    <p>${caseData.medical_reason || 'No specific necessity reasons provided.'}</p>
-                </div>
+                    <div class="section-header">Applicant Profile & Contacts</div>
+                    <div class="grid-2col">
+                        <ul class="info-list">
+                            <li><span>Aadhaar Card:</span><strong>${caseData.aadhaar || '—'}</strong></li>
+                            <li><span>Phone Number:</span><strong>${caseData.phone || '—'}</strong></li>
+                        </ul>
+                        <ul class="info-list">
+                            <li><span>Address:</span><strong style="text-align: right">${caseData.address || '—'}</strong></li>
+                        </ul>
+                    </div>
 
-                <div class="documents-section">
-                    <h2>Attached Case Documents (${documents.length})</h2>
-                    <div class="docs-list">
-                        ${docsHtml}
+                    <div class="section-header">Family & Financial Assessment</div>
+                    <div class="grid-2col">
+                        <ul class="info-list">
+                            <li><span>Adults:</span><strong>${caseData.family_adults}</strong></li>
+                            <li><span>Women:</span><strong>${caseData.family_women}</strong></li>
+                            <li><span>Children:</span><strong>${caseData.family_children}</strong></li>
+                            <li><span>Total Family Size:</span><strong>${caseData.total_family_members}</strong></li>
+                        </ul>
+                        <ul class="info-list">
+                            <li><span>Earning Members:</span><strong>${caseData.earning_members}</strong></li>
+                            <li><span>Monthly Income:</span><strong>₹${Number(caseData.monthly_income).toLocaleString()}</strong></li>
+                            <li><span>Housing Type:</span><strong>${caseData.housing_type || '—'}</strong></li>
+                            <li><span>Monthly Rent:</span><strong>₹${Number(caseData.monthly_rent).toLocaleString()}</strong></li>
+                            <li><span>Zakat Eligible:</span><strong>${caseData.zakat_eligible ? 'YES' : 'NO'}</strong></li>
+                            <li><span>Prev MHC Aid:</span><strong>${caseData.prev_mhc_aid ? 'YES' : 'NO'}</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="section-header">Medical Necessity & Diagnosis Details</div>
+                    <div class="text-block">
+                        <p>${caseData.medical_reason || 'No specific necessity details provided in application.'}</p>
                     </div>
                 </div>
             `;
+
+            // Generate attachment pages
+            const attachmentsHtml = documents.map((doc, idx) => {
+                const isImage = /\.(jpg|jpeg|png|webp)$/i.test(doc.file_url);
+                return `
+                    <div class="attachment-page">
+                        <div class="attachment-header">
+                            <span>📄 ATTACHMENT ${idx + 1}: ${doc.file_name} [${doc.file_type}]</span>
+                            <a href="${doc.file_url}" target="_blank" rel="noopener noreferrer">Download Original</a>
+                        </div>
+                        ${isImage 
+                            ? `<div class="image-container"><img src="${doc.file_url}" alt="${doc.file_name}"></div>`
+                            : `<div class="pdf-container">This file is a PDF/Word document. Click "Download Original" to save and open.</div>`
+                        }
+                    </div>
+                `;
+            }).join('');
+
+            root.innerHTML = mainPageHtml + attachmentsHtml;
         }
 
         window.onload = loadCase;
