@@ -3,7 +3,9 @@ const ASSETS_TO_CACHE = [
   '/admin/',
   '/admin/index.html',
   '/admin/manifest.json',
-  '/admin/logo.svg'
+  '/admin/logo.svg',
+  '/admin/icon-192.png',
+  '/admin/icon-512.png'
 ];
 
 // Install event
