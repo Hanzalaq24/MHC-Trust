@@ -1,0 +1,30 @@
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import pool from './pool.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+async function migrate() {
+  const migrationsDir = path.join(__dirname, 'migrations');
+  const files = fs.readdirSync(migrationsDir)
+    .filter(f => f.endsWith('.sql'))
+    .sort();
+
+  for (const file of files) {
+    const sql = fs.readFileSync(path.join(migrationsDir, file), 'utf8');
+    console.log(`Running migration: ${file}`);
+    try {
+      await pool.query(sql);
+      console.log(`  ✓ ${file} completed`);
+    } catch (err) {
+      console.error(`  ✗ ${file} failed:`, err.message);
+      process.exit(1);
+    }
+  }
+
+  console.log('\nAll migrations completed successfully!');
+  await pool.end();
+}
+
+migrate();

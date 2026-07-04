@@ -1,0 +1,12 @@
+{
+  "name": "mhc-platform",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "concurrently \"npm --prefix project/backend run dev\" \"npm --prefix project/admin run dev -- --host 0.0.0.0\"",
+    "install:all": "npm --prefix project/backend install && npm --prefix project/admin install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.5"
+  }
+}

@@ -1,0 +1,211 @@
+.document-scanner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #0f172a;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+}
+
+.scanner-container {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.scanner-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.guide-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+
+.guide-box {
+    width: 80%;
+    height: 70%;
+    border: 3px dashed #3b82f6;
+    border-radius: 0.75rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 1.125rem;
+    background: rgba(59, 130, 246, 0.1);
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+}
+
+.controls-bottom {
+    position: absolute;
+    bottom: 2rem;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    padding: 0 2rem;
+}
+
+.btn-left, .btn-center, .btn-right {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+    border: 2px solid #475569;
+    background: rgba(15, 23, 42, 0.8);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+    transition: all 0.2s ease;
+}
+
+.btn-left:hover, .btn-right:hover {
+    border-color: #3b82f6;
+    background: rgba(15, 23, 42, 0.95);
+}
+
+.btn-center {
+    width: 5.5rem;
+    height: 5.5rem;
+    background: #3b82f6;
+    border-color: white;
+    font-size: 2rem;
+}
+
+.btn-center:hover {
+    transform: scale(1.05);
+    background: #2563eb;
+}
+
+.btn-close {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: rgba(15, 23, 42, 0.8);
+    color: white;
+    border: 2px solid #475569;
+    padding: 0.5rem 1.25rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-close:hover {
+    border-color: #ef4444;
+    background: #ef4444;
+}
+
+.pages-counter {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: #3b82f6;
+    color: white;
+    padding: 0.5rem 1.25rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.crop-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    position: relative;
+    background: #0f172a;
+}
+
+.crop-container img {
+    max-width: 100%;
+    max-height: 70vh;
+    border-radius: 0.75rem;
+    border: 2px solid #334155;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+.crop-controls {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.crop-controls button {
+    padding: 0.75rem 1.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: #f8fafc;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.crop-controls button:hover {
+    background: #334155;
+}
+
+.crop-controls button.btn-confirm {
+    background: #10b981;
+    border-color: #10b981;
+    color: white;
+}
+
+.crop-controls button.btn-confirm:hover {
+    background: #059669;
+}
+
+.review-controls {
+    padding: 1.5rem;
+    background: #1e293b;
+    border-top: 1px solid #334155;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-generate {
+    background: #10b981;
+    color: white;
+    padding: 0.75rem 2.25rem;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-generate:hover:not(:disabled) {
+    background: #059669;
+}
+
+.btn-generate:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

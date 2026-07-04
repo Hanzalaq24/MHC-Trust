@@ -1,0 +1,31 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: mhc-postgres
+    environment:
+      POSTGRES_DB: mhc_db
+      POSTGRES_USER: mhc
+      POSTGRES_PASSWORD: mhc_password
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  minio:
+    image: minio/minio
+    container_name: mhc-minio
+    command: server /data --console-address ':9001'
+    environment:
+      MINIO_ROOT_USER: mhc
+      MINIO_ROOT_PASSWORD: mhcsecret
+    ports:
+      - '9000:9000'
+      - '9001:9001'
+    volumes:
+      - minio-data:/data
+
+volumes:
+  postgres-data:
+  minio-data:
