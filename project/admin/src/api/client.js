@@ -59,6 +59,20 @@ export const api = {
       body: JSON.stringify(data),
     }),
 
+  getDoctors: () => request('/api/doctors'),
+  createDoctor: (data) =>
+    request('/api/doctors', {
+      method: 'POST',
+      body: JSON.stringify(data)
+    }),
+  updateDoctor: (id, data) =>
+    request(`/api/doctors/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify(data)
+    }),
+  deleteDoctor: (id) =>
+    request(`/api/doctors/${id}`, { method: 'DELETE' }),
+
   updateCase: (id, data) =>
     request(`/api/cases/${id}`, {
       method: 'PATCH',

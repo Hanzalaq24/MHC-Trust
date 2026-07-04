@@ -10,6 +10,7 @@ import Commissions from './pages/Commissions';
 import AnalyticsDashboard from './pages/AnalyticsDashboard';
 import PublicCaseView from './pages/PublicCaseView';
 import ApplyCase from './pages/ApplyCase';
+import Doctors from './pages/Doctors';
 
 function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
@@ -35,6 +36,7 @@ function App() {
             <Route path="cases" element={<Cases />} />
             <Route path="cases/:id" element={<CaseDetail />} />
             <Route path="apply" element={<ApplyCase />} />
+            <Route path="doctors" element={<Doctors />} />
             <Route path="users" element={<Users />} />
             <Route path="commissions" element={<Commissions />} />
             <Route path="analytics" element={<AnalyticsDashboard />} />

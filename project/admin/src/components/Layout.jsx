@@ -78,6 +78,10 @@ export default function Layout() {
             <span className="material-symbols-outlined">add_box</span>
             Apply Form
           </NavLink>
+          <NavLink to="/doctors">
+            <span className="material-symbols-outlined">medical_services</span>
+            Doctors
+          </NavLink>
           <NavLink to="/users">
             <span className="material-symbols-outlined">group</span>
             Staff
@@ -179,9 +183,9 @@ export default function Layout() {
           <span className="material-symbols-outlined">add_box</span>
           <span>Apply</span>
         </NavLink>
-        <NavLink to="/commissions">
-          <span className="material-symbols-outlined">payments</span>
-          <span>Commissions</span>
+        <NavLink to="/doctors">
+          <span className="material-symbols-outlined">medical_services</span>
+          <span>Doctors</span>
         </NavLink>
       </nav>
     </div>
