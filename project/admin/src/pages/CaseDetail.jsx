@@ -329,9 +329,9 @@ export default function CaseDetail() {
         </div>
 
         <div className="detail-card">
-          <h3>Quotes ({quotes.length})</h3>
+          <h3>Notes ({quotes.length})</h3>
           {quotes.length === 0 ? (
-            <p className="empty">No quotes submitted yet</p>
+            <p className="empty">No notes submitted yet</p>
           ) : (
             <div className="quote-list">
               {quotes.map((q, i) => (
@@ -365,7 +365,7 @@ export default function CaseDetail() {
 
         {user?.role === 'doctor' && caseData.assigned_doctor_id === user.id && (
           <div className="detail-card">
-            <h3>{quotes.some(q => q.doctor_id === user.id) ? 'Update Your Quote' : 'Submit a Quote'}</h3>
+            <h3>{quotes.some(q => q.doctor_id === user.id) ? 'Update Your Note' : 'Submit a Note'}</h3>
             <form onSubmit={handleQuoteSubmit} className="quote-form-inline">
               <div className="form-group" style={{ marginBottom: '1rem' }}>
                 <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.875rem' }}>Quoted Price (₹)</label>
@@ -389,7 +389,7 @@ export default function CaseDetail() {
                 />
               </div>
               <button type="submit" className="btn-primary" disabled={submittingQuote}>
-                {submittingQuote ? 'Submitting...' : 'Submit Quote'}
+                {submittingQuote ? 'Submitting...' : 'Submit Note'}
               </button>
             </form>
           </div>
