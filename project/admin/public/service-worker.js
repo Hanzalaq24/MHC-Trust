@@ -1,7 +1,5 @@
-const CACHE_NAME = 'mhc-admin-v1';
+const CACHE_NAME = 'mhc-admin-v2';
 const ASSETS_TO_CACHE = [
-  '/admin/',
-  '/admin/index.html',
   '/admin/manifest.json',
   '/admin/logo.svg',
   '/admin/icon-192.png',
@@ -12,7 +10,7 @@ const ASSETS_TO_CACHE = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      console.log('📦 Caching admin shell...');
+      console.log('📦 Caching PWA assets...');
       return cache.addAll(ASSETS_TO_CACHE);
     })
   );
@@ -44,16 +42,38 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') {
     return event.respondWith(fetch(request));
   }
+
+  const url = new URL(request.url);
+
+  // Network-First for index.html or root folder to prevent stale assets index
+  if (url.pathname === '/admin' || url.pathname === '/admin/' || url.pathname.endsWith('/index.html')) {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.status === 200) {
+            const responseClone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(request, responseClone);
+            });
+          }
+          return response;
+        })
+        .catch(() => {
+          return caches.match(request);
+        })
+    );
+    return;
+  }
   
-  // API calls - Network first, fallback to cache
+  // API calls - Network first
   if (request.url.includes('/api/')) {
     event.respondWith(
       fetch(request)
         .then((response) => {
           if (response.status === 200) {
-            return caches.open(CACHE_NAME).then((cache) => {
-              cache.put(request, response.clone());
-              return response;
+            const responseClone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(request, responseClone);
             });
           }
           return response;
