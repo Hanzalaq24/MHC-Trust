@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Document - MHC Trust</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --text: #0f172a;
+            --text-dim: #475569;
+            --border: #e2e8f0;
+            --bg: #f1f5f9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* A4 Page Styling */
+        .a4-document {
+            background: white;
+            width: 100%;
+            max-width: 800px;
+            min-height: 297mm; /* Standard A4 height */
+            padding: 40px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .logo-section h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.25rem;
+        }
+
+        .logo-section p {
+            font-size: 0.875rem;
+            color: var(--text-dim);
+        }
+
+        .status-badge {
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-approved { background: #d1fae5; color: #065f46; }
+        .status-rejected { background: #fee2e2; color: #991b1b; }
+        .status-pending { background: #fef3c7; color: #92400e; }
+
+        .section-title {
+            font-size: 1.1rem;
+            color: var(--primary);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.45rem 0;
+            border-bottom: 1px dashed var(--border);
+            font-size: 0.9rem;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-row span {
+            color: var(--text-dim);
+        }
+
+        .info-row strong {
+            font-weight: 600;
+        }
+
+        .medical-reason-box {
+            background: #f8fafc;
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 6px;
+            margin-bottom: 2.5rem;
+        }
+
+        .medical-reason-box h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .medical-reason-box p {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+
+        .documents-section h2 {
+            font-size: 1.25rem;
+            margin-bottom: 1.25rem;
+            color: var(--text);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .document-card {
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            background: #fafafa;
+        }
+
+        .document-header {
+            background: #f8fafc;
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.875rem;
+        }
+
+        .document-header span {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .document-header a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.8rem;
+            border: 1px solid #cbd5e1;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            background: white;
+            transition: all 0.2s;
+        }
+
+        .document-header a:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .image-container {
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            background: #f1f5f9;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            max-height: 450px;
+            object-fit: contain;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+        }
+
+        .pdf-container {
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .loading, .error {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 200px;
+            width: 100%;
+            font-size: 1.1rem;
+            color: var(--text-dim);
+        }
+
+        .error { color: #ef4444; }
+
+        /* Print optimization */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .a4-document {
+                box-shadow: none;
+                padding: 0;
+                width: 100%;
+            }
+            .document-header a {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="a4-document" id="doc-root">
+        <div class="loading">Loading case details...</div>
+    </div>
+
+    <script>
+        async function loadCase() {
+            const root = document.getElementById('doc-root');
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+
+            if (!id) {
+                root.innerHTML = '<div class="error">Invalid Case ID specified.</div>';
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/cases/public/${id}`);
+                if (!response.ok) {
+                    throw new Error('Case not found or failed to load.');
+                }
+
+                const data = await response.json();
+                renderCase(data);
+            } catch (err) {
+                root.innerHTML = `<div class="error">${err.message}</div>`;
+            }
+        }
+
+        function renderCase(data) {
+            const root = document.getElementById('doc-root');
+            const { case: caseData, documents } = data;
+
+            let statusClass = 'status-pending';
+            if (caseData.status === 'approved') statusClass = 'status-approved';
+            if (caseData.status === 'rejected') statusClass = 'status-rejected';
+
+            const docsHtml = documents.length === 0 
+                ? '<p style="color: var(--text-dim); font-size: 0.9rem;">No documents attached to this case.</p>'
+                : documents.map((doc, idx) => {
+                    const isImage = /\.(jpg|jpeg|png|webp)$/i.test(doc.file_url);
+                    return `
+                        <div class="document-card">
+                            <div class="document-header">
+                                <span>📄 Document #${idx + 1}: ${doc.file_name} (${doc.file_type})</span>
+                                <a href="${doc.file_url}" target="_blank" rel="noopener noreferrer">Open File</a>
+                            </div>
+                            ${isImage 
+                                ? `<div class="image-container"><img src="${doc.file_url}" alt="${doc.file_name}"></div>`
+                                : `<div class="pdf-container">This file is a PDF or other document format. Click "Open File" to view it.</div>`
+                            }
+                        </div>
+                    `;
+                }).join('');
+
+            root.innerHTML = `
+                <div class="header">
+                    <div class="logo-section">
+                        <h1>Medical Aid Application</h1>
+                        <p>MHC Trust — Case File: #${caseData.id}</p>
+                    </div>
+                    <div class="status-badge ${statusClass}">
+                        ${caseData.status.replace('_', ' ')}
+                    </div>
+                </div>
+
+                <div class="info-grid">
+                    <div>
+                        <h3 class="section-title">Personal Details</h3>
+                        <div class="info-row"><span>Applicant Name:</span><strong>${caseData.applicant_name}</strong></div>
+                        <div class="info-row"><span>Aadhaar Number:</span><strong>${caseData.aadhaar || '—'}</strong></div>
+                        <div class="info-row"><span>Phone Number:</span><strong>${caseData.phone || '—'}</strong></div>
+                        <div class="info-row"><span>Address:</span><strong>${caseData.address || '—'}</strong></div>
+                    </div>
+                    <div>
+                        <h3 class="section-title">Financial & Family</h3>
+                        <div class="info-row"><span>Total Family Members:</span><strong>${caseData.total_family_members}</strong></div>
+                        <div class="info-row"><span>Monthly Income:</span><strong>₹${Number(caseData.monthly_income).toLocaleString()}</strong></div>
+                        <div class="info-row"><span>Housing Type:</span><strong>${caseData.housing_type || '—'}</strong></div>
+                        <div class="info-row"><span>Monthly Rent:</span><strong>₹${Number(caseData.monthly_rent).toLocaleString()}</strong></div>
+                    </div>
+                </div>
+
+                <div class="medical-reason-box">
+                    <h3>Medical Necessity & Necessity Info</h3>
+                    <p>${caseData.medical_reason || 'No specific necessity reasons provided.'}</p>
+                </div>
+
+                <div class="documents-section">
+                    <h2>Attached Case Documents (${documents.length})</h2>
+                    <div class="docs-list">
+                        ${docsHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        window.onload = loadCase;
+    </script>
+</body>
+</html>

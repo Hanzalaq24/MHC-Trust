@@ -200,7 +200,7 @@ export default function CaseDetail() {
         <button
           className="btn-primary"
           onClick={() => {
-            const shareUrl = `${window.location.origin}/admin/share/cases/${caseData.id}`;
+            const shareUrl = `${window.location.origin}/share/${caseData.id}`;
             navigator.clipboard.writeText(shareUrl)
               .then(() => alert('Shareable document link copied to clipboard!'))
               .catch(() => alert('Failed to copy link. URL: ' + shareUrl));
