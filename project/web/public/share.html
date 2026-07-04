@@ -311,15 +311,15 @@
                             <p>MHC Case Record Division</p>
                         </div>
                         <div class="doc-title-box">
-                            <h2>Official Case File</h2>
+                            <h2>Medical Evaluation File</h2>
                             <p>Reference ID: #${caseData.id}</p>
                         </div>
                     </div>
 
                     <table class="official-table">
                         <tr>
-                            <th>Applicant Name</th>
-                            <td>${caseData.applicant_name}</td>
+                            <th>Case Reference</th>
+                            <td>#${caseData.id}</td>
                         </tr>
                         <tr>
                             <th>Application Date</th>
@@ -332,35 +332,6 @@
                             </td>
                         </tr>
                     </table>
-
-                    <div class="section-header">Applicant Profile & Contacts</div>
-                    <div class="grid-2col">
-                        <ul class="info-list">
-                            <li><span>Aadhaar Card:</span><strong>${caseData.aadhaar || '—'}</strong></li>
-                            <li><span>Phone Number:</span><strong>${caseData.phone || '—'}</strong></li>
-                        </ul>
-                        <ul class="info-list">
-                            <li><span>Address:</span><strong style="text-align: right">${caseData.address || '—'}</strong></li>
-                        </ul>
-                    </div>
-
-                    <div class="section-header">Family & Financial Assessment</div>
-                    <div class="grid-2col">
-                        <ul class="info-list">
-                            <li><span>Adults:</span><strong>${caseData.family_adults}</strong></li>
-                            <li><span>Women:</span><strong>${caseData.family_women}</strong></li>
-                            <li><span>Children:</span><strong>${caseData.family_children}</strong></li>
-                            <li><span>Total Family Size:</span><strong>${caseData.total_family_members}</strong></li>
-                        </ul>
-                        <ul class="info-list">
-                            <li><span>Earning Members:</span><strong>${caseData.earning_members}</strong></li>
-                            <li><span>Monthly Income:</span><strong>₹${Number(caseData.monthly_income).toLocaleString()}</strong></li>
-                            <li><span>Housing Type:</span><strong>${caseData.housing_type || '—'}</strong></li>
-                            <li><span>Monthly Rent:</span><strong>₹${Number(caseData.monthly_rent).toLocaleString()}</strong></li>
-                            <li><span>Zakat Eligible:</span><strong>${caseData.zakat_eligible ? 'YES' : 'NO'}</strong></li>
-                            <li><span>Prev MHC Aid:</span><strong>${caseData.prev_mhc_aid ? 'YES' : 'NO'}</strong></li>
-                        </ul>
-                    </div>
 
                     <div class="section-header">Medical Necessity & Diagnosis Details</div>
                     <div class="text-block">
