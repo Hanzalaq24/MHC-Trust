@@ -7,6 +7,17 @@ export default function Layout() {
   const navigate = useNavigate();
   const [theme, setTheme] = useState(() => localStorage.getItem('mhc_theme') || 'dark');
 
+  const [deferredPrompt, setDeferredPrompt] = useState(null);
+
+  useEffect(() => {
+    const handleBeforeInstallPrompt = (e) => {
+      e.preventDefault();
+      setDeferredPrompt(e);
+    };
+    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+    return () => window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+  }, []);
+
   useEffect(() => {
     if (theme === 'light') {
       document.body.classList.add('light-theme');
@@ -23,6 +34,17 @@ export default function Layout() {
   const handleLogout = () => {
     logout();
     navigate('/login');
+  };
+
+  const handleInstallClick = () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then((choiceResult) => {
+      if (choiceResult.outcome === 'accepted') {
+        console.log('User accepted the install prompt');
+      }
+      setDeferredPrompt(null);
+    });
   };
 
   return (
@@ -65,6 +87,25 @@ export default function Layout() {
             Commissions
           </NavLink>
         </nav>
+        {deferredPrompt && (
+          <div style={{ padding: '0 1.25rem 1rem 1.25rem' }}>
+            <button 
+              className="btn-primary" 
+              onClick={handleInstallClick}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '0.5rem',
+                fontSize: '0.8rem',
+                padding: '0.5rem'
+              }}
+            >
+              <span className="material-symbols-outlined" style={{ fontSize: '1rem' }}>download</span>
+              Install Admin App
+            </button>
+          </div>
+        )}
         <div className="sidebar-footer">
           <div className="user-info">
             <span className="material-symbols-outlined">account_circle</span>
@@ -98,6 +139,15 @@ export default function Layout() {
           />
         </div>
         <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
+          {deferredPrompt && (
+            <button 
+              onClick={handleInstallClick}
+              style={{ background: 'none', border: 'none', color: 'var(--primary)', cursor: 'pointer', padding: '0.25rem', display: 'flex', alignItems: 'center' }}
+              title="Install App"
+            >
+              <span className="material-symbols-outlined">download</span>
+            </button>
+          )}
           <button className="btn-logout-mobile" onClick={toggleTheme} title="Toggle Theme" style={{ background: 'none', border: 'none', color: 'var(--text-dim)', cursor: 'pointer', padding: '0.25rem' }}>
             <span className="material-symbols-outlined">{theme === 'light' ? 'dark_mode' : 'light_mode'}</span>
           </button>
