@@ -53,6 +53,11 @@ export const api = {
 
   getCase: (id) => request(`/api/cases/${id}`),
   getPublicCase: (id) => request(`/api/cases/public/${id}`),
+  createCase: (data) =>
+    request(`/api/cases`, {
+      method: 'POST',
+      body: JSON.stringify(data),
+    }),
 
   updateCase: (id, data) =>
     request(`/api/cases/${id}`, {

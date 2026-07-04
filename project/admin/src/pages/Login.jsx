@@ -24,10 +24,18 @@ export default function Login() {
   return (
     <div className="login-page">
       <div className="login-card">
-        <div className="login-header">
-          <span className="material-symbols-outlined login-icon">medical_services</span>
-          <h1>MHC Trust</h1>
-          <p>Admin Panel</p>
+        <div className="login-header" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem', marginBottom: '1.5rem' }}>
+          <img 
+            src="/admin/logo.svg" 
+            alt="MHC Logo" 
+            style={{ 
+              height: '48px', 
+              width: 'auto', 
+              marginBottom: '0.5rem',
+              filter: localStorage.getItem('mhc_theme') === 'light' ? 'none' : 'brightness(0) invert(1)'
+            }} 
+          />
+          <p style={{ margin: 0, color: 'var(--text-dim)', fontSize: '0.85rem' }}>Admin Panel Login</p>
         </div>
         <form onSubmit={handleSubmit}>
           {error && <div className="error-msg">{error}</div>}

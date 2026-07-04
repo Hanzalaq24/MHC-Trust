@@ -28,9 +28,16 @@ export default function Layout() {
   return (
     <div className="app-layout">
       <aside className="sidebar">
-        <div className="sidebar-header">
-          <span className="material-symbols-outlined">medical_services</span>
-          <span className="brand">MHC Admin</span>
+        <div className="sidebar-header" style={{ padding: '1rem 1.25rem', borderBottom: '1px solid var(--border)', display: 'flex', alignItems: 'center' }}>
+          <img 
+            src="/admin/logo.svg" 
+            alt="MHC Logo" 
+            style={{ 
+              height: '36px', 
+              width: 'auto', 
+              filter: theme === 'dark' ? 'brightness(0) invert(1)' : 'none' 
+            }} 
+          />
         </div>
         <nav>
           <NavLink to="/" end>
@@ -44,6 +51,10 @@ export default function Layout() {
           <NavLink to="/cases">
             <span className="material-symbols-outlined">folder_open</span>
             Cases
+          </NavLink>
+          <NavLink to="/apply">
+            <span className="material-symbols-outlined">add_box</span>
+            Apply Form
           </NavLink>
           <NavLink to="/users">
             <span className="material-symbols-outlined">group</span>
@@ -76,8 +87,15 @@ export default function Layout() {
       {/* Mobile App Header */}
       <header className="mobile-header">
         <div className="brand-wrap">
-          <span className="material-symbols-outlined">medical_services</span>
-          <span className="brand">MHC Admin</span>
+          <img 
+            src="/admin/logo.svg" 
+            alt="MHC Logo" 
+            style={{ 
+              height: '28px', 
+              width: 'auto', 
+              filter: theme === 'dark' ? 'brightness(0) invert(1)' : 'none' 
+            }} 
+          />
         </div>
         <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
           <button className="btn-logout-mobile" onClick={toggleTheme} title="Toggle Theme" style={{ background: 'none', border: 'none', color: 'var(--text-dim)', cursor: 'pointer', padding: '0.25rem' }}>
@@ -106,6 +124,10 @@ export default function Layout() {
         <NavLink to="/cases">
           <span className="material-symbols-outlined">folder_open</span>
           <span>Cases</span>
+        </NavLink>
+        <NavLink to="/apply">
+          <span className="material-symbols-outlined">add_box</span>
+          <span>Apply</span>
         </NavLink>
         <NavLink to="/commissions">
           <span className="material-symbols-outlined">payments</span>
