@@ -36,6 +36,13 @@ export default function AnalyticsDashboard() {
 
   const COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6'];
 
+  const isLight = document.body.classList.contains('light-theme');
+  const gridColor = isLight ? '#cbd5e1' : '#334155';
+  const textColor = isLight ? '#475569' : '#94a3b8';
+  const tooltipBg = isLight ? '#ffffff' : '#1e293b';
+  const tooltipBorder = isLight ? '#cbd5e1' : '#334155';
+  const tooltipText = isLight ? '#0f172a' : '#f8fafc';
+
   if (loading) return <div className="loading">Loading analytics...</div>;
   if (!dashboard) return <div className="error">Failed to load analytics</div>;
 
@@ -97,11 +104,11 @@ export default function AnalyticsDashboard() {
           <h3>📈 6-Month Trend</h3>
           <ResponsiveContainer width="100%" height={300}>
             <LineChart data={monthlyTrend}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-              <XAxis dataKey="month" stroke="#94a3b8" />
+              <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
+              <XAxis dataKey="month" stroke={textColor} />
               <YAxis yAxisId="left" stroke="#3b82f6" />
               <YAxis yAxisId="right" orientation="right" stroke="#10b981" />
-              <Tooltip contentStyle={{ background: '#1e293b', borderColor: '#334155', color: '#f8fafc' }} />
+              <Tooltip contentStyle={{ background: tooltipBg, borderColor: tooltipBorder, color: tooltipText }} />
               <Legend />
               <Line yAxisId="left" type="monotone" dataKey="cases" stroke="#3b82f6" name="Cases" strokeWidth={2} />
               <Line yAxisId="right" type="monotone" dataKey="revenue" stroke="#10b981" name="Revenue (₹)" strokeWidth={2} />
@@ -127,7 +134,7 @@ export default function AnalyticsDashboard() {
                   <Cell key={index} fill={COLORS[index % COLORS.length]} />
                 ))}
               </Pie>
-              <Tooltip contentStyle={{ background: '#1e293b', borderColor: '#334155', color: '#f8fafc' }} />
+              <Tooltip contentStyle={{ background: tooltipBg, borderColor: tooltipBorder, color: tooltipText }} />
             </PieChart>
           </ResponsiveContainer>
         </div>
