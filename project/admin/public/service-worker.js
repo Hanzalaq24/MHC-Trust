@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mhc-admin-v2';
+const CACHE_NAME = 'mhc-admin-v3';
 const ASSETS_TO_CACHE = [
   '/admin/manifest.json',
   '/admin/logo.svg',
