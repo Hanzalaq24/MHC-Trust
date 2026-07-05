@@ -1,8 +1,8 @@
 const HTML = `<!-- Navigation -->
 <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-outline-variant/30">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-4 flex items-center justify-between">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-3 flex items-center justify-between">
 <a class="flex items-center gap-2" href="/">
-<img alt="MHC Trust Logo" class="h-10 w-auto" src="/images/logo.svg"/>
+<img alt="MHC Trust Logo" class="h-14 w-auto" src="/images/logo.svg"/>
 </a>
 <div class="hidden lg:flex items-center gap-8">
 <a class="text-sm font-semibold text-on-surface-variant hover:text-primary transition-colors" href="/mission">Our Mission</a>
@@ -17,15 +17,74 @@ const HTML = `<!-- Navigation -->
 <button onclick="window.location.href='/form'" class="hidden md:block px-6 py-2.5 rounded-lg border-2 border-tertiary text-tertiary font-bold text-sm hover:bg-tertiary hover:text-white transition-all">
                 Get Assistance
             </button>
-<button class="px-6 py-2.5 rounded-lg bg-tertiary text-on-tertiary font-bold text-sm shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all">
+<button onclick="window.location.href='/donate'" class="px-6 py-2.5 rounded-lg bg-tertiary text-on-tertiary font-bold text-sm shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all">
                 Donate Now
             </button>
-<button class="lg:hidden text-primary">
+<button onclick="toggleMobileMenu()" class="lg:hidden text-primary">
 <span class="material-symbols-outlined text-3xl">menu</span>
 </button>
 </div>
 </div>
 </nav>
+
+<!-- Mobile Drawer -->
+<div id="mobile-drawer" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden transition-all duration-300">
+  <div class="fixed top-0 right-0 bottom-0 w-[280px] bg-white p-6 shadow-2xl flex flex-col gap-6">
+    <div class="flex justify-between items-center pb-4 border-b border-outline-variant/30">
+      <img alt="MHC Trust Logo" class="h-10 w-auto" src="/images/logo.svg"/>
+      <button onclick="toggleMobileMenu()" class="text-primary">
+        <span class="material-symbols-outlined text-2xl">close</span>
+      </button>
+    </div>
+    <div class="flex flex-col gap-4">
+      <a class="text-base font-semibold text-on-surface-variant hover:text-primary transition-colors" href="/mission">Our Mission</a>
+      <a class="text-base font-semibold text-on-surface-variant hover:text-primary transition-colors" href="/programs">Programs</a>
+      <a class="text-base font-semibold text-on-surface-variant hover:text-primary transition-colors" href="/gallery">Impact</a>
+      <a class="text-base font-semibold text-on-surface-variant hover:text-primary transition-colors" href="/live-cases">Stories</a>
+      <a class="text-base font-semibold text-on-surface-variant hover:text-primary transition-colors" href="/transparency">Transparency</a>
+      <a class="text-base font-semibold text-on-surface-variant hover:text-primary transition-colors" href="/about">About Us</a>
+      <a class="text-base font-semibold text-on-surface-variant hover:text-primary transition-colors" href="/form">Apply</a>
+    </div>
+    <div class="mt-auto flex flex-col gap-3">
+      <button onclick="window.location.href='/form'" class="w-full py-2.5 rounded-lg border-2 border-tertiary text-tertiary font-bold text-sm hover:bg-tertiary hover:text-white transition-all">
+        Get Assistance
+      </button>
+      <button onclick="window.location.href='/donate'" class="w-full py-2.5 rounded-lg bg-tertiary text-on-tertiary font-bold text-sm shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all">
+        Donate Now
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile Drawer -->
+<div id="mobile-drawer" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden transition-all duration-300">
+  <div class="fixed top-0 right-0 bottom-0 w-[280px] bg-white p-6 shadow-2xl flex flex-col gap-6">
+    <div class="flex justify-between items-center pb-4 border-b border-outline-variant/30">
+      <img alt="MHC Trust Logo" class="h-10 w-auto" src="/images/logo.svg"/>
+      <button onclick="toggleMobileMenu()" class="text-primary">
+        <span class="material-symbols-outlined text-2xl">close</span>
+      </button>
+    </div>
+    <div class="flex flex-col gap-4">
+      <a class="text-base font-semibold text-on-surface-variant hover:text-primary transition-colors" href="/mission">Our Mission</a>
+      <a class="text-base font-semibold text-on-surface-variant hover:text-primary transition-colors" href="/programs">Programs</a>
+      <a class="text-base font-semibold text-on-surface-variant hover:text-primary transition-colors" href="/gallery">Impact</a>
+      <a class="text-base font-semibold text-on-surface-variant hover:text-primary transition-colors" href="/live-cases">Stories</a>
+      <a class="text-base font-semibold text-on-surface-variant hover:text-primary transition-colors" href="/transparency">Transparency</a>
+      <a class="text-base font-semibold text-on-surface-variant hover:text-primary transition-colors" href="/about">About Us</a>
+      <a class="text-base font-semibold text-on-surface-variant hover:text-primary transition-colors" href="/form">Apply</a>
+    </div>
+    <div class="mt-auto flex flex-col gap-3">
+      <button onclick="window.location.href='/form'" class="w-full py-2.5 rounded-lg border-2 border-tertiary text-tertiary font-bold text-sm hover:bg-tertiary hover:text-white transition-all">
+        Get Assistance
+      </button>
+      <button class="w-full py-2.5 rounded-lg bg-tertiary text-on-tertiary font-bold text-sm shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all">
+        Donate Now
+      </button>
+    </div>
+  </div>
+</div>
+
 <main class="pt-20">
 <!-- Strategic Hero -->
 <section class="relative min-h-[85vh] flex items-center overflow-hidden">
@@ -55,7 +114,7 @@ const HTML = `<!-- Navigation -->
 </div>
 </section>
 <!-- Mission Pillars -->
-<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-white">
+<section class="py-12 px-margin-mobile md:px-margin-desktop bg-white">
 <div class="max-w-container-max mx-auto">
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-24">
 <div class="reveal-up">
@@ -119,7 +178,7 @@ const HTML = `<!-- Navigation -->
 </div>
 </section>
 <!-- Live Cases Preview -->
-<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-low">
+<section class="py-12 px-margin-mobile md:px-margin-desktop bg-surface-container-low">
 <div class="max-w-container-max mx-auto">
 <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6 reveal-up">
 <div class="max-w-xl">
@@ -201,11 +260,11 @@ const HTML = `<!-- Navigation -->
 </section>
 </main>
 <!-- Professional Footer -->
-<footer class="bg-primary text-white py-section-gap">
+<footer class="bg-primary text-white py-12">
 <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
 <div class="col-span-1 lg:col-span-1">
-<img alt="MHC Trust Logo" class="h-10 w-auto mb-6 brightness-0 invert" src="/images/logo.svg"/>
+<img alt="MHC Trust Logo" class="h-14 w-auto mb-6 brightness-0 invert" src="/images/logo.svg"/>
 <p class="text-white/70 leading-relaxed mb-6">
                     A registered NGO dedicated to serving humanity through professional healthcare and educational initiatives since 2014.
                 </p>
@@ -271,10 +330,17 @@ const HTML = `<!-- Navigation -->
 </div>
 </footer>
 <!-- Floating Action -->
-<a class="fixed bottom-8 right-8 z-50 h-14 w-14 bg-[#25D366] text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform animate-bounce" href="https://wa.me/919411948783">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span>
+<a class="fixed bottom-8 right-8 z-50 h-14 w-14 bg-[#25D366] text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform animate-bounce" href="https://wa.me/919411948783" title="WhatsApp Us">
+<svg class="w-7 h-7 fill-white" viewBox="0 0 24 24">
+  <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.262 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.725 1.45 5.556 0 10.074-4.513 10.077-10.066.002-2.691-1.04-5.22-2.93-7.113-1.888-1.888-4.399-2.928-7.115-2.93-5.56 0-10.076 4.512-10.079 10.068-.001 1.896.505 3.748 1.47 5.398l-.997 3.642 3.734-.979zm11.332-6.52c-.312-.156-1.848-.912-2.128-1.014-.28-.103-.483-.156-.686.156-.203.312-.787.98-.965 1.182-.178.203-.356.227-.668.071-.312-.156-1.316-.485-2.507-1.548-.927-.827-1.553-1.849-1.735-2.16-.182-.312-.02-.48.137-.635.141-.14.312-.364.468-.546.156-.182.208-.312.312-.52.104-.208.052-.39-.026-.546-.078-.156-.686-1.654-.94-2.26-.247-.594-.5-.515-.686-.525-.178-.008-.382-.01-.585-.01-.203 0-.533.077-.812.379-.28.303-1.066 1.042-1.066 2.541 0 1.498 1.092 2.946 1.244 3.155.153.208 2.148 3.282 5.204 4.6.727.314 1.295.502 1.737.643.73.232 1.393.2 1.918.121.585-.088 1.848-.756 2.11-1.448.263-.693.263-1.287.185-1.412-.078-.125-.28-.203-.593-.359z"/>
+</svg>
 </a>
 <script>
+    function toggleMobileMenu() {
+        const drawer = document.getElementById('mobile-drawer');
+        drawer.classList.toggle('hidden');
+    }
+
     // Intersection Observer for animations
     const observerOptions = {
         threshold: 0.1,

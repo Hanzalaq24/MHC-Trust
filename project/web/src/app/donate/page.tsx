@@ -1,8 +1,8 @@
 const HTML = `<!-- Navigation -->
 <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-outline-variant/30">
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-4 flex items-center justify-between">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-3 flex items-center justify-between">
 <a class="flex items-center gap-2" href="/">
-<img alt="MHC Trust Logo" class="h-10 w-auto" src="/images/logo.svg"/>
+<img alt="MHC Trust Logo" class="h-14 w-auto" src="/images/logo.svg"/>
 </a>
 <div class="hidden lg:flex items-center gap-8">
 <a class="text-sm font-semibold text-on-surface-variant hover:text-primary transition-colors" href="/mission">Our Mission</a>
@@ -20,12 +20,41 @@ const HTML = `<!-- Navigation -->
 <button onclick="window.location.href='/donate'" class="px-6 py-2.5 rounded-lg bg-tertiary text-on-tertiary font-bold text-sm shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all">
                 Donate Now
             </button>
-<button class="lg:hidden text-primary">
+<button onclick="toggleMobileMenu()" class="lg:hidden text-primary">
 <span class="material-symbols-outlined text-3xl">menu</span>
 </button>
 </div>
 </div>
 </nav>
+
+<!-- Mobile Drawer -->
+<div id="mobile-drawer" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden transition-all duration-300">
+  <div class="fixed top-0 right-0 bottom-0 w-[280px] bg-white p-6 shadow-2xl flex flex-col gap-6">
+    <div class="flex justify-between items-center pb-4 border-b border-outline-variant/30">
+      <img alt="MHC Trust Logo" class="h-10 w-auto" src="/images/logo.svg"/>
+      <button onclick="toggleMobileMenu()" class="text-primary">
+        <span class="material-symbols-outlined text-2xl">close</span>
+      </button>
+    </div>
+    <div class="flex flex-col gap-4">
+      <a class="text-base font-semibold text-on-surface-variant hover:text-primary transition-colors" href="/mission">Our Mission</a>
+      <a class="text-base font-semibold text-on-surface-variant hover:text-primary transition-colors" href="/programs">Programs</a>
+      <a class="text-base font-semibold text-on-surface-variant hover:text-primary transition-colors" href="/gallery">Impact</a>
+      <a class="text-base font-semibold text-on-surface-variant hover:text-primary transition-colors" href="/live-cases">Stories</a>
+      <a class="text-base font-semibold text-on-surface-variant hover:text-primary transition-colors" href="/transparency">Transparency</a>
+      <a class="text-base font-semibold text-on-surface-variant hover:text-primary transition-colors" href="/about">About Us</a>
+      <a class="text-base font-semibold text-on-surface-variant hover:text-primary transition-colors" href="/form">Apply</a>
+    </div>
+    <div class="mt-auto flex flex-col gap-3">
+      <button onclick="window.location.href='/form'" class="w-full py-2.5 rounded-lg border-2 border-tertiary text-tertiary font-bold text-sm hover:bg-tertiary hover:text-white transition-all">
+        Get Assistance
+      </button>
+      <button onclick="window.location.href='/donate'" class="w-full py-2.5 rounded-lg bg-tertiary text-on-tertiary font-bold text-sm shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all">
+        Donate Now
+      </button>
+    </div>
+  </div>
+</div>
 
 <main class="pt-24 flex-grow max-w-container-max mx-auto w-full px-md md:px-lg py-xxl grid grid-cols-1 lg:grid-cols-12 gap-xxl items-start">
 <!-- Left: Context & Motivation (Beneficiary Quote & Info) -->
@@ -234,6 +263,11 @@ const HTML = `<!-- Navigation -->
 </div>
 </footer>
 <script>
+    function toggleMobileMenu() {
+        const drawer = document.getElementById('mobile-drawer');
+        drawer.classList.toggle('hidden');
+    }
+
         let currentStep = 1;
 
         function goToStep(step) {

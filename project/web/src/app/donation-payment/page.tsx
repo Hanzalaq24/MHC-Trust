@@ -208,6 +208,11 @@ const HTML = `<!-- Focused Transactional Header -->
 </div>
 </footer>
 <script>
+    function toggleMobileMenu() {
+        const drawer = document.getElementById('mobile-drawer');
+        drawer.classList.toggle('hidden');
+    }
+
         function selectPayment(element) {
             // Reset all cards
             document.querySelectorAll('.payment-method-card').forEach(card => {
